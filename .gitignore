@@ -1,0 +1,13 @@
+private/.env
+private/storage/logs/*.log
+private/storage/sessions/sess_*
+private/storage/cache/*
+private/storage/installed.lock
+private/vendor/*
+!private/vendor/.gitkeep
+node_modules/
+public_html/uploads/*
+!public_html/uploads/.htaccess
+
+# Baked deployment credentials for one-click setup - never commit this file
+private/install-config.php
