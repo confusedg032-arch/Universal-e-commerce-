@@ -1,4 +1,4 @@
-CREATE TABLE customer_login_attempts (
+CREATE TABLE IF NOT EXISTS customer_login_attempts (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   phone VARCHAR(60) NOT NULL,
   ip_address VARCHAR(45) NOT NULL,
