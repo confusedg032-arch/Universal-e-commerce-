@@ -4,7 +4,7 @@ declare(strict_types=1);
 // Storefront front controller: every public page arrives here (see .htaccess).
 // /api/, /admin/, /assets/, /uploads/ and /install/ are separate and are never handled by this file.
 $private = null;
-foreach ([dirname(__DIR__) . '/private', __DIR__ . '/private'] as $dir) {
+foreach ([__DIR__ . '/private', dirname(__DIR__) . '/private'] as $dir) {
     if (is_file($dir . '/app/bootstrap.php')) {
         $private = $dir;
         break;

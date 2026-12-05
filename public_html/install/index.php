@@ -47,7 +47,7 @@ function page(string $title, string $body, int $status = 200): never
 
 // ---- find the private folder and load the class loader ----
 $private = null;
-foreach ([dirname(__DIR__, 2) . '/private', dirname(__DIR__) . '/private'] as $dir) {
+foreach ([dirname(__DIR__) . '/private', dirname(__DIR__, 2) . '/private'] as $dir) {
     if (is_file($dir . '/app/bootstrap.php')) {
         $private = $dir;
         break;

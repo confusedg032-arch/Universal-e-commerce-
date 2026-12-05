@@ -49,7 +49,7 @@ function page(string $title, string $body, int $status = 200): never
 
 // ---- find the private folder ----
 $private = null;
-foreach ([dirname(__DIR__) . '/private', __DIR__ . '/private'] as $dir) {
+foreach ([__DIR__ . '/private', dirname(__DIR__) . '/private'] as $dir) {
     if (is_file($dir . '/app/bootstrap.php')) {
         $private = $dir;
         break;
