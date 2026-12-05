@@ -28,7 +28,12 @@ final class ErrorHandler
             if ($e && in_array($e['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR], true)) {
                 Logger::error('Fatal error: ' . $e['message'], ['file' => basename($e['file']), 'line' => $e['line']]);
                 if (!headers_sent()) {
-                    self::respond(Response::error(500, 'server_error', self::GENERIC, [], ['request_id' => App::requestId()]));
+                    $extra = ['request_id' => App::requestId()];
+                    if (self::$debug) {
+                        $extra['detail'] = 'Fatal error: ' . $e['message']; // development only
+                        $extra['at'] = basename($e['file']) . ':' . $e['line'];
+                    }
+                    self::respond(Response::error(500, 'server_error', self::GENERIC, [], $extra));
                 }
             }
         });
@@ -61,6 +66,7 @@ final class ErrorHandler
         $extra = ['request_id' => App::requestId()];
         if (self::$debug) {
             $extra['detail'] = $e::class . ': ' . $e->getMessage(); // development only
+            $extra['at'] = basename($e->getFile()) . ':' . $e->getLine();
         }
         return Response::error(500, 'server_error', self::GENERIC, [], $extra);
     }
