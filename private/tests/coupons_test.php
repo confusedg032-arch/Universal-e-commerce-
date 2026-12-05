@@ -73,7 +73,7 @@ $past = gmdate('Y-m-d H:i:s', time() - 86400);
 // =========================================================== 1. migrations
 echo "\n1. Migrations\n";
 $files = array_map('basename', glob($mig . '06*.sql'));
-check('five files in 0600-0699', $files === ['0600_create_coupons.sql', '0601_create_coupon_redemptions.sql', '0602_create_customers.sql', '0603_backfill_customers_from_orders.sql', '0604_add_orders_customer_foreign_key.sql'], json_encode($files));
+check('seven files in 0600-0699', $files === ['0600_create_coupons.sql', '0601_create_coupon_redemptions.sql', '0602_create_customers.sql', '0603_backfill_customers_from_orders.sql', '0604_add_orders_customer_foreign_key.sql', '0605_create_customer_login_attempts.sql', '0606_create_throttle_settings.sql'], json_encode($files));
 foreach (['0600_create_coupons', '0601_create_coupon_redemptions', '0602_create_customers'] as $f) {
     $sql = (string) file_get_contents($mig . $f . '.sql');
     check("$f: one table, IF NOT EXISTS, InnoDB utf8mb4, id/created_at/updated_at", substr_count($sql, 'CREATE TABLE') === 1 && str_contains($sql, 'IF NOT EXISTS') && str_contains($sql, 'InnoDB') && str_contains($sql, 'utf8mb4')
