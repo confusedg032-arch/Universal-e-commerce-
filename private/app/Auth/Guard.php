@@ -10,7 +10,7 @@ namespace App\Auth;
  *
  * Handler signature: function (array $pathParams, array $auth): void
  *   $auth = ['user' => safe user array, 'permissions' => string[], 'csrf' => string]
- * Options: permission (name from permissions.php), public (skip login and CSRF),
+ * Options: permission (name from permissions_map.php), public (skip login and CSRF),
  *          csrf (default true for POST/PUT/PATCH/DELETE), allow_must_change (default false).
  */
 final class Guard

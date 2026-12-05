@@ -9,7 +9,10 @@ final class Permissions
 
     private static function map(): array
     {
-        return self::$map ??= require __DIR__ . '/permissions.php';
+        // The map lives in permissions_map.php: a permissions.php beside Permissions.php is
+        // one capital letter apart, and case-insensitive filesystems (Windows, some unzip
+        // tools) then merge the two files and the class disappears.
+        return self::$map ??= require __DIR__ . '/permissions_map.php';
     }
 
     /** @return string[] */

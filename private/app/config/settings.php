@@ -3,7 +3,7 @@
 // Add a field here and it gets validation, saving, secret protection, the API and the admin form automatically.
 // See "Settings registry" in CONVENTIONS.md.
 //
-// Group:  label, help, permission (a name from Auth/permissions.php), order
+// Group:  label, help, permission (a name from Auth/permissions_map.php), order
 // Field:  group, label, help, type, default, public, secret (type 'secret' implies it), permission (optional, else the group's)
 // Types:  text, textarea, int, money, bool, choice, email, phone, url, secret, rows, image
 // Extra keys by type:
